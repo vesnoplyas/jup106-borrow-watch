@@ -4,7 +4,7 @@
 Уведомление (без сирен), когда доступно к займу >= MIN_BORROWABLE; повтор не чаще раза в REPEAT_MIN минут."""
 import datetime as dt, json, os, urllib.request
 
-MIN = float(os.environ.get("MIN_BORROWABLE") or 780)
+MIN = float(os.environ.get("MIN_BORROWABLE") or 2165)
 REPEAT = int(os.environ.get("REPEAT_MIN") or 60)
 STATE = "state.json"
 now = dt.datetime.now(dt.timezone.utc)
