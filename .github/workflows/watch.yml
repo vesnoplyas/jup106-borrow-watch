@@ -19,6 +19,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           MIN_BORROWABLE: ${{ secrets.MIN_BORROWABLE }}
       - if: always()
         uses: actions/cache/save@v4

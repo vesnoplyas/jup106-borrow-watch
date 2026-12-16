@@ -2,7 +2,7 @@
 """Проверка доступного займа в ваулте Jupiter Lend №106 (JLP/USDGO).
 Без личных данных: тема ntfy и адрес почты — только в секретах GitHub (NTFY_TOPIC, ALERT_TO).
 Уведомление (без сирен), когда доступно к займу >= MIN_BORROWABLE; повтор не чаще раза в REPEAT_MIN минут."""
-import datetime as dt, json, os, urllib.request
+import datetime as dt, json, os, urllib.error, urllib.request
 
 MIN = float(os.environ.get("MIN_BORROWABLE") or 780)
 REPEAT = int(os.environ.get("REPEAT_MIN") or 60)
@@ -28,7 +28,20 @@ if pair == "JLP/USDGO" and avail >= MIN and due and topic:
            "priority": 4, "tags": ["moneybag"]}
     if os.environ.get("ALERT_TO"):
         msg["email"] = os.environ["ALERT_TO"]
-    urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(msg, ensure_ascii=False).encode(), headers={"Content-Type": "application/json"}), timeout=20).read()
+    hdr = {"Content-Type": "application/json"}
+    if os.environ.get("NTFY_TOKEN"):  # с токеном аккаунта ntfy.sh пересылает и письмо
+        hdr["Authorization"] = "Bearer " + os.environ["NTFY_TOKEN"]
+    def post(m):
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(m, ensure_ascii=False).encode(), headers=hdr), timeout=20).read()
+    try:
+        post(msg)
+    except urllib.error.HTTPError as e:
+        # ntfy.sh запретил анонимную отправку писем (код 40053): шлём хотя бы push
+        if "email" not in msg or e.code != 400:
+            raise
+        print("письмо через ntfy отклонено:", e.read().decode(errors="replace")[:200])
+        msg.pop("email")
+        post(msg)
     st["lastSent"] = now.isoformat()
     print("уведомление отправлено")
 json.dump(st, open(STATE, "w"))
