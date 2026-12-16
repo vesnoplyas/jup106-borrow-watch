@@ -1,0 +1,146 @@
+{
+  "tvl": {
+    "slugs": {
+      "Aave": "aave-v3",
+      "Kamino": "kamino-lend",
+      "Jupiter Lend": "jupiter-lend",
+      "Jupiter Perps (JLP)": "jupiter-perpetual-exchange",
+      "Compound": "compound-v3",
+      "Fluid Lite": "fluid-lite",
+      "Fluid Lending": "fluid-lending",
+      "Pendle": "pendle-v2",
+      "Yield Basis": "yield-basis",
+      "TAU": "tau-labs",
+      "Upshift": "upshift",
+      "Nemo": "nemo-trading",
+      "Saturn (USDat)": "saturn",
+      "Hyperliquid": "hyperliquid-bridge",
+      "OnRe": "onre"
+    },
+    "alarm1hPct": -10,
+    "alarm1dPct": -25,
+    "warn1dPct": -15
+  },
+  "pegs": {
+    "coingecko:tether": {
+      "name": "USDT",
+      "alarmBelow": 0.98,
+      "warnBelow": 0.995,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:usd-coin": {
+      "name": "USDC",
+      "alarmBelow": 0.98,
+      "warnBelow": 0.995,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:paypal-usd": {
+      "name": "PYUSD",
+      "alarmBelow": 0.98,
+      "warnBelow": 0.995,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:usdgo": {
+      "name": "USDGO",
+      "alarmBelow": 0.98,
+      "warnBelow": 0.995,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:usdai": {
+      "name": "USDai",
+      "alarmBelow": 0.97,
+      "warnBelow": 0.99,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:saturn-dollar": {
+      "name": "USDat",
+      "alarmBelow": 0.97,
+      "warnBelow": 0.99,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:apxusd": {
+      "name": "apxUSD",
+      "alarmBelow": 0.8,
+      "warnBelow": 0.85,
+      "dropAlarmPct": 5,
+      "codes": [
+        "E3"
+      ],
+      "note": "Депег известен с 04.12, решение владельца 08.12 держать. Тревога — новый провал >5% за сутки или ниже 0,80."
+    }
+  },
+  "jupiterVault": {
+    "id": 106,
+    "expect": {
+      "liquidationThreshold": "900",
+      "collateralFactor": "850"
+    },
+    "borrowRateAlarmBp": 1500
+  },
+  "hacks": {
+    "names": [
+      "aave",
+      "kamino",
+      "jupiter",
+      "compound",
+      "fluid",
+      "pendle",
+      "yield basis",
+      "tau",
+      "upshift",
+      "nemo",
+      "saturn",
+      "usd.ai",
+      "usdai",
+      "apyx",
+      "onre",
+      "hyperliquid",
+      "instadapp",
+      "morpho",
+      "curve",
+      "crvusd",
+      "llamalend",
+      "paxos",
+      "pyusd",
+      "backed",
+      "xstocks",
+      "coinbase",
+      "cbeth",
+      "derive",
+      "lido",
+      "chainlink",
+      "pyth",
+      "ethena",
+      "sentora",
+      "m^0",
+      "m0 "
+    ]
+  },
+  "pendleApy": [
+    {
+      "name": "PT-USDai (Arbitrum, погашение 25.02.2027)",
+      "chainId": 42161,
+      "market": "0x46f545683d8494ef4c54b7ea40ca762c620846ef",
+      "notifyBelowPct": 5.5,
+      "repeatHours": 1,
+      "note": "Указание владельца 10.12: implied APY ниже 5,5% — обычное уведомление о выгодной продаже PT, без сирен. Поправка 10.12 22:23: повтор раз в час, пока условие держится."
+    }
+  ],
+  "escalation": {
+    "callAfterMin": 15,
+    "repeatCallMin": 30
+  },
+  "_note": "Публичная часть Panic Watch: только публичные рынки и пороги, без количеств, адресов и почты."
+}
