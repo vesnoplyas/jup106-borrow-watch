@@ -15,6 +15,7 @@
   WATCH_CONFIG_JSON                            — конфиг целиком (для GitHub Secrets), вместо файла
 """
 import argparse, datetime as dt, email.mime.text, json, os, smtplib, statistics, sys, time, urllib.parse, urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 
 UA = {"User-Agent": "panic-watch/1.0"}
@@ -264,9 +265,20 @@ def send_ntfy(title, body, urgent, alarm_id, email_to=None):
         msg["actions"] = [{"action": "http", "label": "Принял", "url": f"https://ntfy.sh/{topic}-ack", "method": "POST", "body": f"ack {alarm_id}", "clear": True}]
     if email_to:
         msg["email"] = email_to
-    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(msg, ensure_ascii=False).encode("utf-8"),
-                                 headers={**UA, "Content-Type": "application/json"}, method="POST")
-    urllib.request.urlopen(req, timeout=20).read()
+    hdr = {**UA, "Content-Type": "application/json"}
+    if os.environ.get("NTFY_TOKEN"):  # с токеном аккаунта ntfy.sh пересылает и письмо
+        hdr["Authorization"] = "Bearer " + os.environ["NTFY_TOKEN"]
+
+    def post(m):
+        urllib.request.urlopen(urllib.request.Request("https://ntfy.sh/", data=json.dumps(m, ensure_ascii=False).encode("utf-8"), headers=hdr, method="POST"), timeout=20).read()
+    try:
+        post(msg)
+    except urllib.error.HTTPError as e:
+        # ntfy.sh запрещает анонимную отправку писем (код 40053): отправить хотя бы push
+        if "email" not in msg or e.code != 400:
+            raise
+        msg.pop("email")
+        post(msg)
     return True
 
 

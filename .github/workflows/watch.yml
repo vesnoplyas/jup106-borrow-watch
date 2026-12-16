@@ -28,6 +28,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           ALERT_TO: ${{ secrets.ALERT_TO }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
           CALLMEBOT_TG_USER: ${{ secrets.CALLMEBOT_TG_USER }}
           PUSHOVER_TOKEN: ${{ secrets.PUSHOVER_TOKEN }}
           PUSHOVER_USER: ${{ secrets.PUSHOVER_USER }}
