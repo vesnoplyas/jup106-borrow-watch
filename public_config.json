@@ -15,7 +15,9 @@
       "Nemo": "nemo-trading",
       "Saturn (USDat)": "saturn",
       "Hyperliquid": "hyperliquid-bridge",
-      "OnRe": "onre"
+      "OnRe": "onre",
+      "Curve": "curve-dex",
+      "crvUSD": "crvusd"
     },
     "alarm1hPct": -10,
     "alarm1dPct": -25,
@@ -65,6 +67,14 @@
     "coingecko:saturn-dollar": {
       "name": "USDat",
       "alarmBelow": 0.97,
+      "warnBelow": 0.99,
+      "codes": [
+        "E3"
+      ]
+    },
+    "coingecko:crvusd": {
+      "name": "crvUSD",
+      "alarmBelow": 0.98,
       "warnBelow": 0.99,
       "codes": [
         "E3"
